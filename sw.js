@@ -1,4 +1,4 @@
-const CACHE_NAME = 'karta-pracy-v4';
+const CACHE_NAME = 'karta-pracy-v5';
 const FILES_TO_CACHE = [
     './',
     './index.html',
