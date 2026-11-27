@@ -2826,6 +2826,21 @@ function formatHoursTotal(main, bracket) {
     return bracket !== 0 ? formatNumber(main) + '+(' + formatNumber(bracket) + ')' : formatNumber(main);
 }
 
+// Zaokrągla udziały procentowe do liczb całkowitych tak, aby ich suma wynosiła dokładnie 100
+// (metoda największej reszty). Zwraca tablicę liczb całkowitych albo null, gdy nie ma czego liczyć.
+function percentsLargestRemainder(values) {
+    const vals  = values.map(v => (v > 0 ? v : 0));
+    const base  = vals.reduce((a, v) => a + v, 0);
+    if (base <= 0) return values.map(() => null);
+    const exact  = vals.map(v => v / base * 100);
+    const result = exact.map(x => Math.floor(x + 1e-9));
+    const left   = 100 - result.reduce((a, v) => a + v, 0);
+    const order  = exact.map((x, i) => ({ i, r: x - result[i] }))
+        .sort((a, b) => (b.r - a.r) || (exact[b.i] - exact[a.i]) || (a.i - b.i));
+    for (let k = 0; k < left && k < order.length; k++) result[order[k].i]++;
+    return result;
+}
+
 function calcTotals(role) {
     const cfg     = ROLES[role];
     const rows    = document.getElementById(cfg.bodyId).rows;
@@ -2853,8 +2868,9 @@ function calcTotals(role) {
     document.getElementById(cfg.totalId).innerText = formatHoursTotal(total, totalBr);
     cfg.extraSums.forEach((ex, ei) => { document.getElementById(ex.id).innerText = formatHoursTotal(extra[ei], extraBr[ei]); });
     cfg.sumIds.forEach((id, i)  => { document.getElementById(id).innerText = formatHoursTotal(sums[i], sumsBr[i]); });
+    const perc = percentsLargestRemainder(sums);
     cfg.percIds.forEach((id, i) => {
-        document.getElementById(id).innerText = total > 0 ? ((sums[i]/total)*100).toFixed(1)+"%" : "";
+        document.getElementById(id).innerText = perc[i] === null ? "" : perc[i] + "%";
     });
 }
 
