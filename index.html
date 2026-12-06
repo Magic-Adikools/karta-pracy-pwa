@@ -181,6 +181,113 @@
             border-radius: 8px; border: none; background: #28a745; color: white; cursor: pointer;
         }
 
+        /* Ekrany PIN, wyboru stanowiska i samouczka: bez przybliżania (pinch i podwójne dotknięcie).
+           Pierwsza linia to zapas dla starszych iOS, druga to docelowa reguła. */
+        #login-screen, #role-selection, #tutorial-overlay {
+            touch-action: manipulation;
+            touch-action: pan-x pan-y;
+        }
+        /* ── Ekran wyboru stanowiska: 8 kafelków mieści się na jednym ekranie ──
+           Wysokości liczone od wysokości ekranu (vh), więc działa na małych i dużych telefonach. */
+        #role-selection .role-header { margin-top: 10px; margin-bottom: clamp(6px, 2vh, 20px); font-size: clamp(17px, 3vh, 22px); }
+        #role-selection .role-grid { grid-template-columns: repeat(2, 1fr); gap: clamp(8px, 1.6vh, 14px); padding: 8px 15px; }
+        #role-selection .role-tile { padding: 6px 8px; min-height: clamp(48px, 9.5vh, 92px); font-size: clamp(13px, 2.1vh, 16px); letter-spacing: 1px; }
+        #role-selection .role-tile-soon { flex-direction: column; gap: 3px; opacity: 0.6; }
+        .soon-badge { font-size: 10px; font-weight: normal; letter-spacing: 0.5px; text-transform: none; opacity: 0.9; }
+        #coming-soon-toast {
+            position: fixed; left: 50%; top: 6%; transform: translateX(-50%); z-index: 10000;
+            width: 86%; max-width: 340px; box-sizing: border-box; padding: 14px 18px; border-radius: 12px;
+            background: rgba(30,30,30,0.95); color: #fff; text-align: center; font-size: 14px; line-height: 1.45;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35); display: none;
+        }
+        #coming-soon-toast strong { display: block; font-size: 16px; margin-bottom: 3px; }
+        /* ── POMOC ── */
+        #help-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; color: #333; display: none; flex-direction: column;
+            align-items: center; z-index: 4500; padding-top: 50px; overflow-y: auto; box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+        }
+        #help-screen .role-header { color: #333; }
+        .app-version-label { font-size: 11px; opacity: 0.65; text-align: center; margin-top: 14px; color: var(--header-text, #888); }
+        .help-container { width: 100%; max-width: 640px; padding: 0 12px 40px; box-sizing: border-box; }
+        .help-intro { font-size: 13px; color: #666; margin: 0 0 12px; }
+        .help-item { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+        .help-q { padding: 14px; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; gap: 10px; }
+        .help-arrow { transition: transform 0.2s ease; flex-shrink: 0; }
+        .help-item.open .help-arrow { transform: rotate(180deg); }
+        .help-a { display: none; padding: 6px 14px 14px; font-size: 14px; line-height: 1.55; }
+        .help-item.open .help-a { display: block; }
+        .help-a p { margin: 8px 0; }
+        .help-btn { display: inline-block; margin: 6px 6px 0 0; padding: 10px 14px; border: none; border-radius: 8px; background: #4a90e2; color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .help-btn-row { margin-top: 8px; }
+        #help-link-input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+        #help-link-msg { font-size: 12px; font-weight: bold; margin-top: 8px; }
+        .help-footer { margin-top: 18px; text-align: center; }
+        #help-version { font-size: 12px; color: #999; margin-top: 14px; }
+
+        /* ── SAMOUCZEK (nakładka na całym ekranie; kolory z motywu aplikacji) ── */
+        #tutorial-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9000;
+            display: none; align-items: center; justify-content: center;
+            background: var(--screen-bg, #e3f2fd); overflow-y: auto;
+            padding: 12px; box-sizing: border-box;
+        }
+        .tut-card {
+            position: relative; width: 100%; max-width: 420px; margin: auto; box-sizing: border-box;
+            background: var(--tile-bg, #fff); color: var(--tile-text, #1976d2);
+            border-radius: 20px; padding: 24px 20px 18px; text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .tut-skip {
+            position: absolute; top: 10px; right: 12px; background: none; border: none;
+            color: var(--tile-text, #1976d2); opacity: 0.7; font-size: 13px; font-weight: bold;
+            cursor: pointer; padding: 8px; z-index: 2;
+        }
+        .tut-count { pointer-events: none; font-size: 12px; opacity: 0.7; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+        .tut-visual { margin: 4px auto 14px; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+        .tut-card h2 { margin: 0 0 10px; font-size: 20px; color: var(--header-text, #1565c0); }
+        .tut-text { font-size: 14.5px; line-height: 1.5; text-align: left; }
+        .tut-text p { margin: 0 0 9px; }
+        .tut-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0; }
+        .tut-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tile-text, #1976d2); opacity: 0.25; }
+        .tut-dot.on { opacity: 1; }
+        .tut-nav { display: flex; gap: 10px; }
+        .tut-nav button {
+            flex: 1; padding: 13px 10px; font-size: 15px; font-weight: bold; border-radius: 10px;
+            cursor: pointer; border: 2px solid var(--nav-bg, #1565c0); -webkit-tap-highlight-color: transparent;
+        }
+        #tut-prev { background: transparent; color: var(--tile-text, #1976d2); border-color: var(--tile-hover, #bbdefb); }
+        #tut-next { background: var(--nav-bg, #1565c0); color: #fff; }
+        /* makiety w samouczku: stałe kolory, żeby wyglądały jak prawdziwa aplikacja w każdym motywie */
+        .tm { font-family: Arial, sans-serif; color: #222; text-align: center; }
+        .tm-pin { background: #fff; border: 1px solid #cfd8dc; border-radius: 14px; padding: 12px 22px; }
+        .tm-dots { display: flex; justify-content: center; gap: 9px; margin-bottom: 6px; }
+        .tm-dots i { width: 13px; height: 13px; border-radius: 50%; background: #1976d2; display: block; }
+        .tm-big { font-size: 24px; font-weight: bold; letter-spacing: 6px; color: #1976d2; }
+        .tm-cap { font-size: 11px; color: #666; margin-top: 2px; }
+        .tm-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 290px; }
+        .tm-tiles div { background: #fff; border: 1px solid #cfd8dc; border-radius: 9px; padding: 11px 3px; font-size: 9px; font-weight: bold; color: #1976d2; text-transform: uppercase; display: flex; align-items: center; justify-content: center; min-height: 20px; }
+        .tm-tiles div.warn { background: #fff3cd; color: #856404; }
+        .tm-quick { width: 100%; max-width: 300px; }
+        .tm-pill { display: inline-flex; gap: 4px; background: #fff; border: 1px solid #4a90e2; border-radius: 8px; padding: 4px; box-shadow: 0 3px 10px rgba(0,0,0,0.25); }
+        .tm-pill b { font-size: 11px; padding: 6px 7px; border: 1px solid #4a90e2; background: #f0f7ff; border-radius: 4px; }
+        .tm-row { display: grid; grid-template-columns: 22px 1fr 1fr 40px; margin-top: 8px; border: 1px solid #000; background: #fff; }
+        .tm-row span { border-left: 1px solid #000; font-size: 10px; padding: 7px 2px; }
+        .tm-row span:first-child { border-left: none; }
+        .tm-row span.hl { background: #fff3cd; font-weight: bold; box-shadow: inset 0 0 0 2px #ff9800; }
+        .tm-rest { width: 100%; max-width: 300px; }
+        .tm-r { display: grid; grid-template-columns: 38px 1fr 1fr; border: 1px solid #000; background: #fff; margin-top: -1px; }
+        .tm-r span { border-left: 1px solid #000; font-size: 11px; padding: 6px 2px; }
+        .tm-r span:first-child { border-left: none; font-weight: bold; }
+        .tm-r.bad span:nth-child(2) { background: #ffd6d6; color: #b00020; font-weight: bold; }
+        .tm-alert { margin-top: 8px; background: #fff0f0; border: 1px solid #e53935; color: #b00020; border-radius: 8px; padding: 7px 8px; font-size: 11px; font-weight: bold; line-height: 1.35; }
+        .tm-menu { display: inline-block; text-align: left; }
+        .tm-menu .btn { display: inline-block; background: #28a745; color: #fff; font-size: 11px; font-weight: bold; padding: 7px 14px; border-radius: 4px; }
+        .tm-menu .items { margin-top: 3px; background: #fff; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,0.25); overflow: hidden; }
+        .tm-menu .items div { font-size: 11px; font-weight: bold; padding: 7px 12px; border-top: 1px solid #eee; white-space: nowrap; }
+        .tm-menu .items div:first-child { border-top: none; }
+
         #role-selection {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--screen-bg); display: none; flex-direction: column;
@@ -208,7 +315,7 @@
         #settings-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: white; display: none; flex-direction: column;
-            align-items: center; z-index: 3000; padding-top: 50px; overflow-y: auto;
+            align-items: center; z-index: 3000; padding-top: 50px; overflow-y: auto; box-sizing: border-box;
         }
         .settings-container { width: 90%; max-width: 400px; padding-bottom: 50px; }
         .settings-row { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
@@ -544,8 +651,8 @@
             flex: 1 1 auto; overflow: auto; padding: 14px 8px 40px 8px;
             -webkit-overflow-scrolling: touch;
         }
-        #preview-page-wrap { width: 100%; display: flex; justify-content: center; }
-        .preview-page-clone { box-shadow: 0 0 12px rgba(0,0,0,0.35); }
+        #preview-page-wrap { width: 100%; display: flex; justify-content: flex-start; }
+        .preview-page-clone { box-shadow: 0 0 12px rgba(0,0,0,0.35); flex: 0 0 auto; margin: 0; }
         .preview-page-clone input:disabled,
         .preview-page-clone textarea:disabled,
         .preview-page-clone select:disabled {
@@ -555,7 +662,7 @@
 
         @media print {
             #document-preview-overlay { display: none !important; }
-            .no-print-nav, #floating-menu, #login-screen, #role-selection, #settings-screen { display: none !important; }
+            .no-print-nav, #floating-menu, #login-screen, #role-selection, #settings-screen, #tutorial-overlay, #help-screen { display: none !important; }
             body { background: white; }
             .page-container { margin: 0; padding: 0; overflow: visible; }
             .page { box-shadow: none; margin: 0; width: 210mm; height: 297mm; }
@@ -589,7 +696,7 @@
         const provider = new GoogleAuthProvider();
 
         // ── Klucze tylko lokalne (ustawienia urządzenia) ─────────────────────
-        const LOCAL_ONLY = ['app_theme','theme_version','tab_style','app_pin','pin_disabled','nav_color','vac_count'];
+        const LOCAL_ONLY = ['app_theme','theme_version','tab_style','app_pin','pin_disabled','nav_color','vac_count','tutorial_seen'];
         const isLocal = k => LOCAL_ONLY.includes(k);
 
         // ── Enkodowanie klucza na bezpieczny ID dokumentu Firestore ──────────
@@ -836,6 +943,7 @@
             </button>
         </div>
     </div>
+    <div class="app-version-label"></div>
 </div>
 
 <!-- ROLE SELECTION -->
@@ -847,7 +955,9 @@
         <div class="role-tile" onclick="selectRole('Operator Produkcji')">Operator Produkcji</div>
         <div class="role-tile" onclick="selectRole('Delegacja')">Delegacja</div>
         <div class="role-tile" onclick="selectRole('Automatyk')">Automatyk</div>
-        <div class="role-tile" onclick="selectRole('Inne')">Inne</div>
+        <div class="role-tile" onclick="selectRole('Inne')">Utrzymanie Ruchu</div>
+        <div class="role-tile role-tile-soon" onclick="showComingSoon('Operator piły CNC')">Operator piły CNC<span class="soon-badge">wkrótce</span></div>
+        <div class="role-tile" onclick="selectRole('Pozostale')">Pozostałe stanowiska</div>
         <div class="role-tile" onclick="selectRole('Edycja')" style="background:#fff3cd;color:#856404;">Dostosuj</div>
     </div>
     <div style="margin-top:18px;margin-bottom:20px;">
@@ -855,6 +965,43 @@
             style="padding:10px 28px;border:none;border-radius:8px;background:#6c757d;color:white;font-size:14px;font-weight:bold;cursor:pointer;">
             🔒 Wyloguj
         </button>
+        <button onclick="openHelp()"
+            style="padding:10px 28px;border:none;border-radius:8px;background:#17a2b8;color:white;font-size:14px;font-weight:bold;cursor:pointer;margin-left:8px;">
+            ❓ Pomoc
+        </button>
+    </div>
+    <div class="app-version-label"></div>
+</div>
+
+<div id="coming-soon-toast" role="status" aria-live="polite"></div>
+
+<!-- POMOC -->
+<div id="help-screen">
+    <div class="role-header">Pomoc</div>
+    <button class="login-btn" style="background:#6c757d;width:auto;padding:10px 30px;margin-bottom:16px;" onclick="closeHelp()">POWRÓT</button>
+    <div class="help-container">
+        <p class="help-intro">Wybierz temat, aby rozwinąć opis.</p>
+        <div id="help-list"></div>
+        <div class="help-footer">
+            <button class="login-btn" style="background:#4a90e2;font-size:14px;padding:11px;" onclick="closeHelp(); openTutorial();">▶ POKAŻ SAMOUCZEK</button>
+            <div id="help-version"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SAMOUCZEK -->
+<div id="tutorial-overlay" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+    <div class="tut-card" id="tut-card">
+        <button class="tut-skip" id="tut-skip" onclick="closeTutorial()">Pomiń ✕</button>
+        <div class="tut-count" id="tut-count"></div>
+        <div class="tut-visual" id="tut-visual"></div>
+        <h2 id="tut-title"></h2>
+        <div class="tut-text" id="tut-text"></div>
+        <div class="tut-dots" id="tut-dots"></div>
+        <div class="tut-nav">
+            <button id="tut-prev" onclick="tutorialStep(-1)">← Wstecz</button>
+            <button id="tut-next" onclick="tutorialStep(1)">Dalej →</button>
+        </div>
     </div>
 </div>
 
@@ -863,6 +1010,16 @@
     <div class="role-header">Ustawienia</div>
     <button class="login-btn" style="background:#6c757d;width:auto;padding:10px 30px;margin-bottom:20px;" onclick="closeSettings()">POWRÓT</button>
     <div class="settings-container">
+        <div class="settings-row">
+            <h3 style="margin-top:0">📖 Samouczek</h3>
+            <p style="font-size:12px;color:#666;margin-top:0;">Krótkie wprowadzenie do aplikacji: kod PIN, wybór stanowiska, szybki wpis godzin, 11 godzin odpoczynku oraz druk i PDF.</p>
+            <button class="login-btn" style="background:#4a90e2;font-size:15px;padding:12px;" onclick="openTutorial()">▶ POKAŻ SAMOUCZEK</button>
+        </div>
+        <div class="settings-row">
+            <h3 style="margin-top:0">❓ Pomoc</h3>
+            <p style="font-size:12px;color:#666;margin-top:0;">Szczegółowe opisy funkcji: instalacja, PIN, wpisywanie godzin, MPK i delegacje, druk i PDF, grafik, urlop, synchronizacja, backup.</p>
+            <button class="login-btn" style="background:#17a2b8;font-size:15px;padding:12px;" onclick="openHelp()">❓ OTWÓRZ POMOC</button>
+        </div>
         <div class="settings-row">
             <h3 style="margin-top:0">🎨 Motyw aplikacji</h3>
             <div class="theme-selector">
@@ -1084,31 +1241,29 @@
                 <span id="privacy-arrow" style="font-size:14px;transition:transform 0.2s;">▼</span>
             </h3>
             <div id="privacy-content" style="display:none;margin-top:10px;">
-                <p style="font-size:12px;color:#333;line-height:1.6;margin:0 0 10px 0;font-weight:bold;">Ostatnia aktualizacja: sierpień 2026</p>
-
+                <p style="font-size:12px;color:#333;line-height:1.6;margin:0 0 10px 0;font-weight:bold;">Ostatnia aktualizacja: grudzień 2026</p>
                 <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>1. Administrator danych</strong><br>
-                Administratorem danych jest właściciel/wydawca aplikacji „Karta Pracy". Aplikacja korzysta z usług Firebase (Firebase Authentication oraz Cloud Firestore), dostarczanych przez Google Ireland Limited / Google LLC, które w zakresie logowania i synchronizacji danych pełnią rolę podmiotu przetwarzającego dane w imieniu administratora. Połączenie z Internetem jest wymagane do logowania przez konto Google oraz do synchronizacji danych z chmurą, a także — opcjonalnie — przy ręcznym użyciu funkcji „Aktualizuj Święta", która pobiera listę polskich świąt z publicznego rejestru date.nager.at (pobierane są wyłącznie daty świąt, bez danych użytkownika).</p>
-
+                Administratorem danych jest właściciel/wydawca aplikacji „Karta Pracy”. Aplikacja korzysta z usług Firebase (Firebase Authentication oraz Cloud Firestore), dostarczanych przez Google Ireland Limited / Google LLC, które w zakresie logowania i synchronizacji danych pełnią rolę podmiotu przetwarzającego dane w imieniu administratora. Połączenie z Internetem jest wymagane do logowania przez konto Google oraz do synchronizacji danych z chmurą. Korzystanie z aplikacji i logowanie kontem Google jest dobrowolne.</p>
                 <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>2. Jakie dane są przetwarzane?</strong><br>
-                Aplikacja przetwarza dane wprowadzone przez użytkownika: imię i nazwisko pracownika, numer pracownika, godziny pracy oraz dane do kart urlopowych i oświadczeń. Dodatkowo, w związku z logowaniem przez konto Google, przetwarzane są: adres e-mail, nazwa wyświetlana i zdjęcie profilowe przypisane do konta Google użytkownika, a także unikalny identyfikator konta (UID) generowany przez Firebase Authentication.</p>
-
+                Aplikacja przetwarza dane wprowadzone przez użytkownika: imię i nazwisko oraz numer pracownika, godziny pracy (wraz z podziałem na miejsca powstawania kosztów — MPK — oraz kodami nieobecności, np. urlop, L4), dane do wniosków urlopowych i oświadczeń, a także ustawienia grafiku, urlopu (m.in. wymiar urlopu i urlop zaległy) oraz emerytury (data urodzenia i wiek emerytalny). Zapisywane są również własne nazwy kolumn karty „Dostosuj” oraz nazwy i godziny przycisków szybkiego wpisu. Dodatkowo, w związku z logowaniem przez konto Google, przetwarzane są: adres e-mail, nazwa wyświetlana i zdjęcie profilowe przypisane do konta Google użytkownika, a także unikalny identyfikator konta (UID) generowany przez Firebase Authentication.</p>
                 <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>3. Gdzie są przechowywane dane?</strong><br>
-                Dane są zapisywane lokalnie w pamięci przeglądarki (<em>localStorage</em>) na Twoim urządzeniu, a po zalogowaniu przez konto Google — dodatkowo synchronizowane i przechowywane w chmurowej bazie danych Cloud Firestore (infrastruktura Google), na serwerach zarządzanych przez Google. Dostęp do danych w chmurze jest ograniczony wyłącznie do konta Google, którym użytkownik się zalogował. Niektóre ustawienia urządzenia (np. motyw, kolor nawigacji, PIN, liczba dni urlopu) pozostają wyłącznie lokalne i nie są wysyłane do chmury.</p>
-
+                Dane są zapisywane lokalnie w pamięci przeglądarki (<em>localStorage</em>) na Twoim urządzeniu, a po zalogowaniu przez konto Google — dodatkowo synchronizowane i przechowywane w chmurowej bazie danych Cloud Firestore (infrastruktura Google), na serwerach zarządzanych przez Google. Dostęp do danych w chmurze jest ograniczony wyłącznie do konta Google, którym użytkownik się zalogował. Wyłącznie lokalnie (bez wysyłania do chmury) pozostają ustawienia urządzenia: motyw, kolor nawigacji, styl zakładek, kod PIN wraz z ustawieniem jego wyłączenia, liczba wniosków na stronie oraz informacja o obejrzeniu samouczka. Kod PIN zabezpiecza dostęp do aplikacji na urządzeniu przed przypadkowym wglądem — nie szyfruje danych zapisanych w pamięci przeglądarki.</p>
                 <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>4. Udostępnianie danych</strong><br>
-                Aplikacja nie sprzedaje danych i nie udostępnia ich w celach marketingowych. Dane przesyłane są wyłącznie do infrastruktury Firebase/Google w celu uwierzytelniania i synchronizacji między urządzeniami tego samego użytkownika. Google, jako dostawca usługi, może przetwarzać dane zgodnie z własną polityką prywatności (dostępną na stronach Google) oraz umowami dotyczącymi przetwarzania danych (DPA) zawartymi z Firebase. Dane mogą być przetwarzane na serwerach zlokalizowanych poza Europejskim Obszarem Gospodarczym, przy zastosowaniu standardowych klauzul umownych Google zapewniających zgodność z RODO.</p>
-
-                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>5. Usuwanie danych</strong><br>
-                Dane możesz usunąć w dowolnym momencie korzystając z przycisku „USUŃ" w aplikacji — usuwa on dane zarówno lokalnie, jak i z chmury Firestore (jeśli jesteś zalogowany). Możesz też wyczyścić dane przeglądarki w ustawieniach systemowych urządzenia (usunie to jedynie kopię lokalną) lub wylogować się z konta Google w aplikacji. W celu całkowitego usunięcia konta i wszystkich powiązanych z nim danych z chmury, skontaktuj się z administratorem aplikacji.</p>
-
-                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>6. Pliki cookie i logowanie</strong><br>
-                Aplikacja sama nie używa własnych plików cookie ani mechanizmów śledzenia reklamowego. Proces logowania przez Google (Firebase Authentication) może korzystać z własnych mechanizmów sesji/tokenów Google, niezbędnych do działania logowania — są one zarządzane przez Google zgodnie z jego polityką prywatności.</p>
-
-                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 0 0;"><strong>7. Kopia zapasowa (eksport/import)</strong><br>
-                Funkcja eksportu danych do pliku JSON tworzy kopię zapasową zapisywaną lokalnie na Twoim urządzeniu (np. w folderze pobranych plików) — plik ten nie jest nigdzie przesyłany automatycznie i pozostaje wyłącznie w Twojej dyspozycji.</p>
+                Aplikacja nie sprzedaje danych, nie udostępnia ich w celach marketingowych i nie korzysta z narzędzi analitycznych ani reklamowych. Dane przesyłane są wyłącznie do infrastruktury Firebase/Google w celu uwierzytelniania i synchronizacji między urządzeniami tego samego użytkownika. Google, jako dostawca usługi, może przetwarzać dane zgodnie z własną polityką prywatności (dostępną na stronach Google) oraz umowami dotyczącymi przetwarzania danych (DPA) zawartymi z Firebase. Dane mogą być przetwarzane na serwerach zlokalizowanych poza Europejskim Obszarem Gospodarczym, przy zastosowaniu standardowych klauzul umownych Google zapewniających zgodność z RODO.</p>
+                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>5. Połączenia z usługami zewnętrznymi</strong><br>
+                Podczas korzystania z aplikacji urządzenie łączy się z następującymi serwisami (ich serwery widzą w tym czasie standardowe dane techniczne połączenia, takie jak adres IP i informacje o przeglądarce):<br>• <strong>Google (Firebase)</strong> — ładowanie komponentów logowania i synchronizacji oraz samo logowanie i synchronizacja danych (pkt 1–4);<br>• <strong>Cloudflare (cdnjs.cloudflare.com)</strong> — pobranie bibliotek potrzebnych do tworzenia plików PDF, następuje przy użyciu funkcji „Pobierz PDF”; dane z karty pracy nie są wtedy nigdzie wysyłane;<br>• <strong>date.nager.at</strong> — lista polskich świąt, pobierana wyłącznie po ręcznym użyciu przycisku „Aktualizuj święta”; przesyłany jest tylko rok i kod kraju, bez danych użytkownika.</p>
+                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>6. Okres przechowywania i usuwanie danych</strong><br>
+                Dane są przechowywane do czasu ich usunięcia przez użytkownika.<br>• Przycisk „USUŃ” usuwa dane bieżącego miesiąca na otwartym stanowisku — lokalnie oraz z chmury Firestore (jeśli jesteś zalogowany).<br>• Wyczyszczenie danych przeglądarki lub usunięcie zainstalowanej aplikacji (np. ikony na iPhonie) usuwa jedynie kopię lokalną; dane zapisane w chmurze wrócą po ponownym zalogowaniu.<br>• Wczytanie kopii zapasowej zastępuje dane na urządzeniu, a przy zalogowanym koncie także dane w chmurze.<br>• Wylogowanie z konta Google w aplikacji kończy synchronizację na danym urządzeniu.<br>• W celu całkowitego usunięcia konta i wszystkich powiązanych z nim danych z chmury skontaktuj się z administratorem aplikacji.</p>
+                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>7. Pliki cookie, pamięć lokalna i logowanie</strong><br>
+                Aplikacja sama nie używa własnych plików cookie ani mechanizmów śledzenia reklamowego. Do działania wykorzystuje pamięć lokalną przeglądarki (<em>localStorage</em>) oraz mechanizm Service Worker, który może zapisywać pliki aplikacji w pamięci podręcznej urządzenia w celu szybszego działania. Proces logowania przez Google (Firebase Authentication) może korzystać z własnych mechanizmów sesji/tokenów Google, niezbędnych do działania logowania — są one zarządzane przez Google zgodnie z jego polityką prywatności.</p>
+                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 8px 0;"><strong>8. Kopia zapasowa (eksport/import)</strong><br>
+                Funkcja eksportu danych do pliku JSON tworzy kopię zapasową zapisywaną lokalnie na Twoim urządzeniu (np. w folderze pobranych plików) — plik ten nie jest nigdzie przesyłany automatycznie i pozostaje wyłącznie w Twojej dyspozycji. Plik zawiera wszystkie dane zapisane w aplikacji na urządzeniu, w tym dane osobowe oraz kod PIN, i nie jest szyfrowany — przechowuj go w bezpiecznym miejscu i nie udostępniaj innym osobom.</p>
+                <p style="font-size:12px;color:#444;line-height:1.6;margin:0 0 0 0;"><strong>9. Prawa użytkownika</strong><br>
+                Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Dane możesz przeglądać, poprawiać i usuwać samodzielnie w aplikacji (pkt 6). W pozostałych sprawach skontaktuj się z administratorem aplikacji.</p>
             </div>
         </div>
         <button class="login-btn" style="background:#6c757d;" onclick="closeSettings()">POWRÓT</button>
+        <div class="app-version-label" style="color:#888;margin-bottom:20px;"></div>
     </div>
 </div>
 
@@ -1254,6 +1409,9 @@
 
         <!-- ══════════════════════════════════════ DELEGACJA ══ -->
         <div id="karta-del" class="page" style="display:none;">
+            <div class="no-print-nav" style="background:transparent;padding:0 0 8px 0;justify-content:flex-start;gap:8px;position:static;">
+                <button type="button" onclick="openHelp('mpk')" style="background:#e8f1fb;color:#1976d2;padding:7px 14px;border-radius:14px;font-size:12px;">ℹ️ Jak wpisać godziny delegacji (8+(16))?</button>
+            </div>
             <div class="main-title">Indywidualna karta czasu pracy pracownika</div>
             <div class="employee-info-row">
                 <input type="text" autocomplete="off" class="header-input-dotted data-field" id="del-id"   style="width:220px;" oninput="saveGlobal(this)">
@@ -1356,7 +1514,59 @@
             </div>
         </div>
 
-        <!-- ══════════════════════════════════════════ INNE ══ -->
+                <!-- ══════════════════════════════════════════ POZOSTAŁE STANOWISKA ══ -->
+        <div id="karta-poz" class="page" style="display:none;">
+            <div class="main-title">Indywidualna karta czasu pracy pracownika</div>
+            <div class="employee-info-row">
+                <input type="text" autocomplete="off" class="header-input-dotted data-field" id="poz-id"   style="width:220px;" oninput="saveGlobal(this)">
+                <input type="text" autocomplete="off" class="header-input-dotted data-field" id="poz-name" style="width:220px;" oninput="saveGlobal(this)">
+            </div>
+            <div class="header-labels"><span>Nr.pracownika</span><span>(nazwisko i imię)</span></div>
+            <div class="date-container-box">
+                <div>Miesiąc: <span id="poz-m" style="font-weight:bold;border-bottom:1px dotted #000;min-width:80px;display:inline-block;text-align:center;"></span></div>
+                <div>Rok: <span id="poz-y" style="font-weight:bold;border-bottom:1px dotted #000;min-width:50px;display:inline-block;text-align:center;"></span></div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:5%">Dzień</th>
+                        <th rowspan="2" style="width:13%">Godz. rozpoczęcia pracy</th>
+                        <th rowspan="2" style="width:13%">Godz. zakończenia pracy</th>
+                        <th rowspan="2" style="width:14%">Ilość godz. przepracowanych</th>
+                        <th style="width:11%">Konto ogólne produkcja</th>
+                        <th style="width:11%"></th>
+                        <th style="width:11%"></th>
+                        <th style="width:11%"></th>
+                        <th style="width:11%"></th>
+                    </tr>
+                    <tr><th>10120</th><th></th><th></th><th></th><th></th></tr>
+                </thead>
+                <tbody id="body-poz"></tbody>
+                <tfoot>
+                    <tr style="text-align:left;">
+                        <td colspan="3" style="padding-left:10px;">Razem ilość godz.:</td>
+                        <td id="poz-total" class="data-text" style="font-weight:bold;"></td>
+                        <td id="poz-s1" class="data-text"></td><td id="poz-s2" class="data-text"></td>
+                        <td id="poz-s3" class="data-text"></td><td id="poz-s4" class="data-text"></td>
+                        <td id="poz-s5" class="data-text"></td>
+                    </tr>
+                    <tr style="text-align:left;">
+                        <td colspan="4" style="padding-left:10px;">Udział procentowy</td>
+                        <td id="poz-p1" class="data-text" style="font-size:6pt;"></td>
+                        <td id="poz-p2" class="data-text" style="font-size:6pt;"></td>
+                        <td id="poz-p3" class="data-text" style="font-size:6pt;"></td>
+                        <td id="poz-p4" class="data-text" style="font-size:6pt;"></td>
+                        <td id="poz-p5" class="data-text" style="font-size:6pt;"></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="signature-section">
+                <div class="sig-box">Podpis pracownika</div>
+                <div class="sig-box">Podpis przełożonego</div>
+            </div>
+        </div>
+
+<!-- ══════════════════════════════════════════ INNE ══ -->
         <div id="karta-inne" class="page" style="display:none;">
             <div class="main-title">Indywidualna karta czasu pracy pracownika</div>
             <div class="employee-info-row">
@@ -1598,13 +1808,17 @@
                 <thead>
                     <tr>
                         <th rowspan="2" style="width:5%">Dzień</th>
-                        <th rowspan="2" style="width:15%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h0" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th rowspan="2" style="width:15%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h1" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th rowspan="2" style="width:11%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h2" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th style="width:14%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h3" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th style="width:14%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h4" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th style="width:14%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h5" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
-                        <th style="width:14%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h6" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th rowspan="2" style="width:12%">Godz. rozpoczęcia pracy</th>
+                        <th rowspan="2" style="width:12%">Godz. zakończenia pracy</th>
+                        <th rowspan="2" style="width:8%">Ilość godz.</th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h3" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h4" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h5" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h6" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h7" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h8" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h9" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th style="width:7.875%"><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-h10" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
                     </tr>
                     <tr>
                         <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s0" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
@@ -1612,6 +1826,9 @@
                         <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s2h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
                         <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s3h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
                         <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s4h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s5h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s6h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
+                        <th><textarea rows="1" autocomplete="off" class="cell-input data-field header-wrap-textarea" id="edycja-s7h" oninput="saveEdycjaHeaders(); autoSizeEdycjaHeader(this);" style="font-weight:bold;font-size:7pt;"></textarea></th>
                     </tr>
                 </thead>
                 <tbody id="body-edycja"></tbody>
@@ -1619,9 +1836,14 @@
                     <tr style="text-align:left;">
                         <td colspan="3" style="padding-left:10px;">Razem ilość godz.:</td>
                         <td id="edycja-total" class="data-text" style="font-weight:bold;"></td>
-                        <td id="edycja-s1" class="data-text"></td><td id="edycja-s2" class="data-text"></td>
-                        <td id="edycja-s3" class="data-text"></td><td id="edycja-s4" class="data-text"></td>
+                        <td id="edycja-s1" class="data-text"></td>
+                        <td id="edycja-s2" class="data-text"></td>
+                        <td id="edycja-s3" class="data-text"></td>
+                        <td id="edycja-s4" class="data-text"></td>
                         <td id="edycja-s5" class="data-text"></td>
+                        <td id="edycja-s6" class="data-text"></td>
+                        <td id="edycja-s7" class="data-text"></td>
+                        <td id="edycja-s8" class="data-text"></td>
                     </tr>
                     <tr style="text-align:left;">
                         <td colspan="4" style="padding-left:10px;">Udział procentowy</td>
@@ -1630,6 +1852,9 @@
                         <td id="edycja-p3" class="data-text" style="font-size:6pt;"></td>
                         <td id="edycja-p4" class="data-text" style="font-size:6pt;"></td>
                         <td id="edycja-p5" class="data-text" style="font-size:6pt;"></td>
+                        <td id="edycja-p6" class="data-text" style="font-size:6pt;"></td>
+                        <td id="edycja-p7" class="data-text" style="font-size:6pt;"></td>
+                        <td id="edycja-p8" class="data-text" style="font-size:6pt;"></td>
                     </tr>
                 </tfoot>
             </table>
@@ -1729,6 +1954,14 @@ const ROLES = {
         percIds:['aut-p1','aut-p2','aut-p3','aut-p4','aut-p5'],
         mId:'aut-m', yId:'aut-y', idFld:'aut-id', nameFld:'aut-name'
     },
+    'Pozostale': {
+        prefix:'data_poz', bodyId:'body-poz', cardId:'karta-poz',
+        colCount:8, extraSums:[],
+        totalId:'poz-total',
+        sumIds: ['poz-s1','poz-s2','poz-s3','poz-s4','poz-s5'],
+        percIds:['poz-p1','poz-p2','poz-p3','poz-p4','poz-p5'],
+        mId:'poz-m', yId:'poz-y', idFld:'poz-id', nameFld:'poz-name'
+    },
     'Inne': {
         prefix:'data_inne', bodyId:'body-inne', cardId:'karta-inne',
         colCount:11, extraSums:[],
@@ -1739,10 +1972,10 @@ const ROLES = {
     },
     'Edycja': {
         prefix:'data_edycja', bodyId:'body-edycja', cardId:'karta-edycja',
-        colCount:8, extraSums:[], editableHours: true,
+        colCount:11, extraSums:[], editableHours: true,
         totalId:'edycja-total',
-        sumIds: ['edycja-s1','edycja-s2','edycja-s3','edycja-s4','edycja-s5'],
-        percIds:['edycja-p1','edycja-p2','edycja-p3','edycja-p4','edycja-p5'],
+        sumIds: ['edycja-s1','edycja-s2','edycja-s3','edycja-s4','edycja-s5','edycja-s6','edycja-s7','edycja-s8'],
+        percIds:['edycja-p1','edycja-p2','edycja-p3','edycja-p4','edycja-p5','edycja-p6','edycja-p7','edycja-p8'],
         mId:'edycja-m', yId:'edycja-y', idFld:'edycja-id', nameFld:'edycja-name'
     }
 };
@@ -2023,7 +2256,7 @@ function goToRoles() {
 
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function switchTab(tab) {
-    ['karta-pracy','karta-op','karta-del','karta-aut','karta-inne','karta-edycja','wniosek-urlopowy','oswiadczenie','moj-grafik','emerytura','urlop-licznik']
+    ['karta-pracy','karta-op','karta-del','karta-aut','karta-poz','karta-inne','karta-edycja','wniosek-urlopowy','oswiadczenie','moj-grafik','emerytura','urlop-licznik']
         .forEach(id => document.getElementById(id).style.display = 'none');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
 
@@ -2199,7 +2432,7 @@ function showBackupStatus(msg, color) {
 }
 
 // ── EDYCJA HEADERS ────────────────────────────────────────────────────────────
-const EDYCJA_HEADER_IDS = ['edycja-h0','edycja-h1','edycja-h2','edycja-h3','edycja-h4','edycja-h5','edycja-h6','edycja-s0','edycja-s1h','edycja-s2h','edycja-s3h','edycja-s4h'];
+const EDYCJA_HEADER_IDS = ['edycja-h3','edycja-h4','edycja-h5','edycja-h6','edycja-h7','edycja-h8','edycja-h9','edycja-h10','edycja-s0','edycja-s1h','edycja-s2h','edycja-s3h','edycja-s4h','edycja-s5h','edycja-s6h','edycja-s7h'];
 
 function saveEdycjaHeaders() {
     const data = {};
@@ -2328,7 +2561,7 @@ function buildRows(y, m, daysInMonth, saved, colCount, bodyId) {
             // col 2 (ilość godz.) jest teraz zawsze edytowalne — w trybie automatycznym
             // nadal przelicza się samo z Rozpoczęcia/Zakończenia, ale można je też nadpisać ręcznie
             const onf = i === 0 ? `onfocus="showMenu(event,${d})"` : "";
-            html += `<td><input type="text" autocomplete="off" class="cell-input data-field" value="${val}" ${onf} oninput="updateRow(${d},${i})"></td>`;
+            html += `<td><input type="text" autocomplete="off" class="cell-input data-field" value="${val}" data-prev="${val}" ${onf} oninput="updateRow(${d},${i})"></td>`;
         }
         tr.innerHTML = html;
         tbody.appendChild(tr);
@@ -2339,6 +2572,17 @@ function buildRows(y, m, daysInMonth, saved, colCount, bodyId) {
 function updateRow(day, changedCol) {
     const cfg    = ROLES[currentRole] || ROLES['Magazynier'];
     const inputs = document.getElementById(cfg.bodyId).rows[day-1].querySelectorAll('input');
+
+    // ── Blokada: min. 11 godz. odpoczynku między zmianami (tylko nowe wpisy) ──
+    // Naruszenie → wpis wraca do poprzedniej wartości i pojawia się komunikat.
+    if (changedCol !== 2) {
+        const viol = checkRestViolation(cfg, day, changedCol);
+        if (viol) {
+            if (changedCol !== 1) inputs[0].value = inputs[0].dataset.prev || '';
+            if (changedCol !== 0) inputs[1].value = inputs[1].dataset.prev || '';
+            alert(restMessage(viol));
+        }
+    }
 
     // In editableHours mode col 2 is typed manually — don't overwrite it.
     // Also: jeśli zmiana przyszła bezpośrednio z kolumny "ilość godz." (ręczna korekta
@@ -2358,8 +2602,119 @@ function updateRow(day, changedCol) {
         }
         inputs[2].value = formatNumber(diff);
     }
+    [0, 1].forEach(function(i) {
+        if (restStableVal(inputs[i].value)) inputs[i].dataset.prev = inputs[i].value;
+    });
     saveMonthData(currentRole);
     calcTotals(currentRole);
+}
+
+// ── 11 GODZIN ODPOCZYNKU DOBOWEGO ─────────────────────────────────────────────
+// Sprawdzane tylko dla dni od daty REST_CHECK_START — wcześniejsze, już wpisane dni nie są ruszane.
+const REST_MIN_MINUTES = 11 * 60;
+const REST_DOW = ['niedz.', 'pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.'];
+
+// Dzień, od którego obowiązuje blokada 11 godzin (RRRR-MM-DD). Ta sama data jest podana w Pomocy
+// i w samouczku. Dni wcześniejsze nie są sprawdzane. Nie zmieniaj jej przy kolejnych
+// aktualizacjach aplikacji — tylko wtedy, gdy zasada ma obowiązywać od innego dnia.
+const REST_CHECK_START = '2026-12-06';
+
+function getRestCheckFrom() {
+    return REST_CHECK_START;
+}
+
+// Pełna godzina HH:MM → minuty; wszystko inne (puste, część wpisu, L4, URLOP) → null
+function restParseTime(t) {
+    const mm = /^\s*(\d{1,2}):(\d{2})\s*$/.exec(t || '');
+    if (!mm) return null;
+    const h = +mm[1], mi = +mm[2];
+    if (mi > 59 || h > 24 || (h === 24 && mi !== 0)) return null;
+    return h * 60 + mi;
+}
+
+// Wartość "stabilna" = pusta, pełna godzina albo kod nieobecności (nie połowa wpisu)
+function restStableVal(v) {
+    return v === '' || restParseTime(v) !== null || getAbsenceLabels().includes(String(v).toUpperCase());
+}
+
+// Zmiana z danego dnia: { s: start (min), e: koniec (min) lub null } albo null, gdy brak godzin
+function restGetDay(cfg, date) {
+    const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+    let v0, v1;
+    if (y === current.getFullYear() && m === current.getMonth()) {
+        const row = document.getElementById(cfg.bodyId).rows[d - 1];
+        if (!row) return null;
+        const inp = row.querySelectorAll('input');
+        v0 = inp[0].value; v1 = inp[1].value;
+    } else {
+        let data = null;
+        try { data = JSON.parse(localStorage.getItem(cfg.prefix + '_' + y + '_' + m) || 'null'); } catch (e) { data = null; }
+        const arr = data && data[d];
+        if (!arr) return null;
+        v0 = arr[0]; v1 = arr[1];
+    }
+    const s = restParseTime(v0);
+    if (s === null) return null;
+    return { s: s % 1440, e: restParseTime(v1) };
+}
+
+// Koniec zmiany w minutach liczonych od północy dnia jej rozpoczęcia (zmiana nocna > 1440)
+function restEndAbs(sh) {
+    let dur = sh.e - sh.s;
+    if (dur <= 0) dur += 1440;
+    return sh.s + dur;
+}
+
+function checkRestViolation(cfg, day, changedCol) {
+    const y = current.getFullYear(), m = current.getMonth();
+    const cutoff = getRestCheckFrom();
+    const iso = function(dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); };
+    const dCur = new Date(y, m, day), dPrev = new Date(y, m, day - 1), dNext = new Date(y, m, day + 1);
+    const cur = restGetDay(cfg, dCur);
+    if (!cur) return null;
+
+    // poprzedni dzień → bieżący (zmieniono początek)
+    if (changedCol !== 1 && iso(dCur) >= cutoff) {
+        const prev = restGetDay(cfg, dPrev);
+        if (prev && prev.e !== null) {
+            const gap = (1440 + cur.s) - restEndAbs(prev);
+            if (gap < REST_MIN_MINUTES) {
+                return { gap: gap, earlierDate: dPrev, laterDate: dCur, earlier: prev, later: cur,
+                         earliestStart: restEndAbs(prev) + REST_MIN_MINUTES - 1440, editedLater: true };
+            }
+        }
+    }
+    // bieżący dzień → następny (zmieniono koniec)
+    if (changedCol !== 0 && cur.e !== null && iso(dNext) >= cutoff) {
+        const next = restGetDay(cfg, dNext);
+        if (next) {
+            const gap = (1440 + next.s) - restEndAbs(cur);
+            if (gap < REST_MIN_MINUTES) {
+                return { gap: gap, earlierDate: dCur, laterDate: dNext, earlier: cur, later: next,
+                         earliestStart: null, editedLater: false };
+            }
+        }
+    }
+    return null;
+}
+
+function restMessage(v) {
+    const lbl = function(dt) { return dt.getDate() + '.' + pad(dt.getMonth() + 1) + ' (' + REST_DOW[dt.getDay()] + ')'; };
+    const hm  = function(min) { min = ((min % 1440) + 1440) % 1440; return pad(Math.floor(min / 60)) + ':' + pad(min % 60); };
+    const endAbs = restEndAbs(v.earlier);
+    const gapTxt = v.gap <= 0 ? 'zmiany nachodzą na siebie'
+        : Math.floor(v.gap / 60) + ' godz.' + (v.gap % 60 ? ' ' + (v.gap % 60) + ' min' : '');
+    let msg = '⛔ Brak 11 godzin odpoczynku między zmianami.\n\n'
+        + lbl(v.earlierDate) + ': koniec pracy o ' + hm(endAbs) + (endAbs >= 1440 ? ' (następnego dnia)' : '') + '\n'
+        + lbl(v.laterDate) + ': początek pracy o ' + hm(v.later.s) + '\n'
+        + 'Przerwa: ' + gapTxt + ' (wymagane: 11 godz.)\n\n'
+        + 'Wpis został cofnięty.';
+    if (v.editedLater && v.earliestStart !== null && v.earliestStart < 1440) {
+        msg += '\nNajwcześniej możesz zacząć o ' + hm(v.earliestStart) + '.';
+    } else if (!v.editedLater) {
+        msg += '\nAby tak ustawić ten dzień, najpierw zmień godziny w dniu ' + lbl(v.laterDate) + '.';
+    }
+    return msg;
 }
 
 function fillCurrentRow(start, end) {
@@ -2954,6 +3309,12 @@ function openDocumentPreview() {
         c.disabled = true;
     });
 
+    // Usuń z podglądu elementy tylko-ekranowe (np. przełącznik "Liczba wniosków") —
+    // dokładnie te, które ukrywa druk (@media print) i generowanie PDF.
+    clone.querySelectorAll('.no-print-nav, #floating-menu').forEach(function(el) {
+        el.parentNode.removeChild(el);
+    });
+
     pageWrap.appendChild(clone);
     scrollArea.appendChild(pageWrap);
     overlay.appendChild(scrollArea);
@@ -2967,9 +3328,11 @@ function openDocumentPreview() {
         if (!naturalWidth) return;
         var available = scrollArea.clientWidth - 16;
         var scale = Math.min(1, available / naturalWidth);
-        clone.style.transformOrigin = 'top center';
+        clone.style.transformOrigin = 'top left';
         clone.style.transform = 'scale(' + scale + ')';
+        pageWrap.style.width  = (naturalWidth * scale) + 'px';
         pageWrap.style.height = (clone.offsetHeight * scale) + 'px';
+        pageWrap.style.margin = '0 auto';
     }
     setTimeout(fitScale, 0);
     window.addEventListener('resize', fitScale);
@@ -3010,6 +3373,67 @@ function loadScriptOnce(src) {
     });
 }
 
+// Safari / WebKit (iPhone, iPad, Mac): html2canvas rysuje tekst w <input> i <textarea>
+// zbyt nisko, przez co wartości są przesunięte i obcięte. Tylko tam zamieniamy pola
+// (w kopii strony używanej do PDF) na zwykłe elementy tekstowe. Chrome/Android bez zmian.
+function pdfNeedsInputFix() {
+    var ua = navigator.userAgent || '';
+    return /AppleWebKit/.test(ua) && !/Chrome\/|Chromium|Android|Edg\//.test(ua);
+}
+
+function replaceFieldsForPdf(doc, root, values) {
+    var fields = Array.prototype.slice.call(root.querySelectorAll('input, textarea'));
+    // 1) Najpierw odczyt wymiarów i stylów WSZYSTKICH pól — zanim zmienimy którekolwiek,
+    //    bo po zamianie wiersze się przeliczają i pola z height:100% dostałyby inne wartości.
+    var snaps = fields.map(function(el) {
+        var type = (el.getAttribute('type') || 'text').toLowerCase();
+        if (el.tagName === 'INPUT' && ['checkbox', 'radio', 'hidden', 'button', 'submit', 'file', 'range', 'color'].indexOf(type) !== -1) return null;
+        var cs = doc.defaultView.getComputedStyle(el);
+        var o = { inCell: !!(el.closest && el.closest('td, th')) };
+        ['display', 'textAlign', 'boxSizing', 'width', 'height', 'margin', 'padding', 'verticalAlign',
+         'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'color'].forEach(function(k) { o[k] = cs[k]; });
+        ['Top', 'Right', 'Bottom', 'Left'].forEach(function(side) {
+            o['border' + side] = cs['border' + side + 'Width'] + ' ' + cs['border' + side + 'Style'] + ' ' + cs['border' + side + 'Color'];
+        });
+        return o;
+    });
+    // 2) Dopiero teraz zamiana pól na zwykłe elementy z tym samym wyglądem
+    fields.forEach(function(el, i) {
+        var o = snaps[i];
+        if (!o) return;
+        var div = doc.createElement('div');
+        div.className = el.className;
+        var st = div.style;
+        // w komórce tabeli element blokowy (bez "paska" linii, który podnosi wiersz)
+        st.display        = (!o.inCell && o.display.indexOf('inline') === 0) ? 'inline-flex' : 'flex';
+        st.alignItems     = 'center';
+        st.justifyContent = o.textAlign === 'center' ? 'center' : (o.textAlign === 'right' || o.textAlign === 'end' ? 'flex-end' : 'flex-start');
+        st.textAlign      = o.textAlign;
+        st.boxSizing      = o.boxSizing;
+        st.width          = o.width;
+        // pole w komórce jest o padding wyższe niż komórka (nadmiar był obcinany) — przycinamy wysokość
+        var hpx = parseFloat(o.height), pv = parseFloat(o.padding.split(' ')[0]) * 2;
+        st.height         = (o.inCell && o.boxSizing === 'content-box' && !isNaN(hpx) && !isNaN(pv)) ? Math.max(0, hpx - pv) + 'px' : o.height;
+        st.margin         = o.margin;
+        st.padding        = o.padding;
+        st.verticalAlign  = o.verticalAlign;
+        st.fontFamily     = o.fontFamily;
+        st.fontSize       = o.fontSize;
+        st.fontWeight     = o.fontWeight;
+        st.fontStyle      = o.fontStyle;
+        st.letterSpacing  = o.letterSpacing;
+        st.color          = o.color;
+        st.background     = 'transparent';
+        st.lineHeight     = 'normal';
+        st.overflow       = 'hidden';
+        st.whiteSpace     = el.tagName === 'TEXTAREA' ? 'pre-wrap' : 'nowrap';
+        st.borderTop = o.borderTop; st.borderRight = o.borderRight;
+        st.borderBottom = o.borderBottom; st.borderLeft = o.borderLeft;
+        div.textContent = values[i] !== undefined ? values[i] : el.value;
+        el.parentNode.replaceChild(div, el);
+    });
+}
+
 async function downloadPagePdf() {
     // Znajdź aktualnie widoczną stronę
     var visiblePage = null;
@@ -3034,6 +3458,8 @@ async function downloadPagePdf() {
 
         var MARK = 'data-pdf-target';
         visiblePage.setAttribute(MARK, '1');
+        var fixFields   = pdfNeedsInputFix();
+        var fieldValues = Array.prototype.map.call(visiblePage.querySelectorAll('input, textarea'), function(el) { return el.value; });
 
         var canvas = await window.html2canvas(visiblePage, {
             scale: 2,
@@ -3066,6 +3492,7 @@ async function downloadPagePdf() {
                 target.style.margin = '0';
                 target.style.width = '210mm';
                 target.style.height = '297mm';
+                if (fixFields) replaceFieldsForPdf(doc, target, fieldValues);
             }
         });
         visiblePage.removeAttribute(MARK);
@@ -3112,6 +3539,318 @@ async function downloadPagePdf() {
         toast.remove();
     }
 }
+</script>
+<script>
+    // Stanowiska, dla których karta pracy jest jeszcze w przygotowaniu (kafelek "wkrótce").
+    // Nie wywołuje selectRole(), więc nie zmienia żadnych danych ani ekranów.
+    var _soonTimer = null;
+    function showComingSoon(name) {
+        var el = document.getElementById('coming-soon-toast');
+        el.innerHTML = '<strong>🛠️ Dostępne wkrótce</strong>Karta pracy dla stanowiska „' + name + '” jest w przygotowaniu.';
+        el.style.display = 'block';
+        clearTimeout(_soonTimer);
+        _soonTimer = setTimeout(function() { el.style.display = 'none'; }, 3000);
+    }
+    document.getElementById('coming-soon-toast').addEventListener('click', function() {
+        this.style.display = 'none';
+    });
+</script>
+<script>
+    // ── POMOC ────────────────────────────────────────────────────────────────
+    // Zwijane tematy. Treść łatwo poprawić w tablicy HELP_TOPICS poniżej.
+    // Data w postaci "6 grudnia 2026" z zapisu RRRR-MM-DD
+    function formatPlDateLong(iso) {
+        var m = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+        var p = iso.split('-');
+        return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1] + ' ' + p[0];
+    }
+    var APP_VERSION = '2026-12-05';   // podnoś przy każdej aktualizacji aplikacji
+    document.querySelectorAll('.app-version-label').forEach(function(el) { el.textContent = 'Wersja aplikacji: ' + APP_VERSION; });
+
+    var HELP_TOPICS = [
+        {
+            id: 'instalacja', icon: '📲', title: 'Instalacja i aktualizacja',
+            html: '<p><b>iPhone:</b> otwórz aplikację w przeglądarce Safari, wybierz <b>Udostępnij</b>, a następnie <b>Dodaj do ekranu początkowego</b>.</p>'
+                + '<p><b>Android:</b> otwórz aplikację w przeglądarce Chrome, wybierz menu <b>⋮</b>, a następnie <b>Zainstaluj aplikację</b> (lub <b>Dodaj do ekranu głównego</b>).</p>'
+                + '<p>Po aktualizacji zamknij aplikację całkowicie (usuń ją z listy ostatnio używanych) i uruchom ponownie. Jeśli nadal widoczna jest stara wersja, usuń ikonę i zainstaluj aplikację od nowa. <b>Najpierw wykonaj kopię zapasową lub zaloguj się kontem Google</b> — usunięcie ikony może skasować dane zapisane wyłącznie na urządzeniu.</p>'
+        },
+        {
+            id: 'pin', icon: '🔐', title: 'Kod PIN',
+            html: '<p>Domyślny kod PIN to <b>1234</b>. Zmienisz go w <b>⚙️ Ustawienia → Zabezpieczenia → Zmień kod PIN</b>. Tam można też wyłączyć blokadę PIN-em. PIN jest zapisany tylko na danym urządzeniu.</p>'
+                + '<p><b>Nie pamiętasz PIN-u?</b> Zainstaluj aplikację ponownie (usuń ikonę i dodaj ją od nowa). Po ponownej instalacji obowiązuje domyślny PIN <b>1234</b>. Dane zapisane na koncie Google wrócą po zalogowaniu, natomiast dane zapisane wyłącznie na urządzeniu zostaną utracone, jeśli nie masz kopii zapasowej.</p>'
+                + '<p>Na Androidzie, jeśli po ponownej instalacji aplikacja nadal wymaga starego PIN-u, wyczyść dane tej witryny w ustawieniach przeglądarki Chrome.</p>'
+        },
+        {
+            id: 'godziny', icon: '⏱️', title: 'Wpisywanie godzin',
+            html: '<p>Kliknij pole <b>„Rozpoczęcie”</b> w wybranym dniu — pojawią się przyciski szybkiego wpisu (Z1, Z2, Z3, L4, URLOP). Godziny można też wpisać ręcznie, w formacie <b>06:00</b>.</p>'
+                + '<p>Zmiana przechodząca przez północ (np. 22:00–06:00) jest rozpoznawana automatycznie: aplikacja doliczy następny dzień i policzy 8 godzin.</p>'
+                + '<p>Liczby przyjmują przecinek i kropkę (np. <b>6,5</b>). Strzałki <b>⬅️ ➡️</b> zmieniają miesiąc, a przycisk <b>USUŃ</b> czyści dane bieżącego miesiąca na otwartym stanowisku (po potwierdzeniu).</p>'
+                + '<p>Nazwy i godziny przycisków szybkiego wpisu zmienisz w <b>⚙️ Ustawieniach</b>.</p>'
+        },
+        {
+            id: 'odpoczynek', icon: '😴', title: '11 godzin odpoczynku',
+            html: '<p>Aplikacja nie przyjmie wpisu, po którym przerwa między zmianami byłaby krótsza niż <b>11 godzin</b>. Sprawdzane jest zarówno zakończenie poprzedniego dnia, jak i początek następnego.</p>'
+                + '<p>Dni z urlopem, L4 oraz puste są pomijane. Zasada obowiązuje dla dni <b>od ' + formatPlDateLong(REST_CHECK_START) + '</b> — wcześniejsze dni pozostają bez zmian.</p>'
+                + '<p>Po odrzuceniu wpisu aplikacja pokazuje komunikat z najwcześniejszą możliwą godziną rozpoczęcia. Jeśli faktycznie pracowano krócej, należy to zgłosić do kadr.</p>'
+        },
+        {
+            id: 'mpk', icon: '🧮', title: 'Kolumny MPK, sumy i procenty',
+            html: '<p>Kolumny z numerami (np. 12111, 10120) to MPK, czyli miejsca powstawania kosztów. W każdej z nich wpisujesz liczbę godzin przypadającą na dane MPK. Aplikacja sumuje kolumny w wierszu <b>„Razem ilość godz.”</b> i podaje udział procentowy (razem zawsze 100%). Operator Produkcji ma dodatkowo kolumnę „Ilość zgrzein” z własną sumą.</p>'
+                + '<p><b>Delegacje.</b> Przy rozliczaniu delegacji w kolumnach MPK stosuje się zapis <b>8+(16)</b>: liczba przed nawiasem oznacza godziny faktycznie przepracowane, a liczba w nawiasie — pozostałe godziny tej doby. W podsumowaniu aplikacja dodaje obie części osobno (np. <b>95+(48)</b>). W udziale procentowym uwzględniane są wyłącznie godziny przed nawiasem.</p>'
+                + '<p>Dopuszczalne są także zapisy z przecinkiem i spacjami, np. <b>8,5+(15,5)</b> lub <b>8 + (16)</b>.</p>'
+        },
+        {
+            id: 'kolory', icon: '🎨', title: 'Kolory wierszy',
+            html: '<p><b>Zielony</b> wiersz oznacza sobotę, a <b>czerwony</b> niedzielę lub święto (także w środku tygodnia). Kolory wynikają z kalendarza i listy świąt — jej aktualizację opisano w temacie „Grafik, urlop, emerytura, święta”.</p>'
+        },
+        {
+            id: 'dokumenty', icon: '📄', title: 'Wniosek urlopowy i oświadczenie',
+            html: '<p>We wniosku urlopowym przełącznik <b>„Liczba wniosków”</b> (1 lub 2) określa, ile wniosków mieści się na jednej stronie. Wybór jest zapamiętywany.</p>'
+                + '<p>Imię i nazwisko wpisane w karcie pracy uzupełnia się także w dokumentach. Wniosek i oświadczenie drukujesz lub pobierasz jako PDF tak samo jak kartę pracy (zakładka musi być otwarta).</p>'
+        },
+        {
+            id: 'druk', icon: '🖨️', title: 'Druk, PDF i podgląd',
+            html: '<p>W menu <b>DRUKUJ ▼</b> wybierz: <b>Drukuj</b>, <b>Pobierz PDF</b> albo <b>Podgląd dokumentu</b>. Dotyczy to aktualnie otwartej zakładki.</p>'
+                + '<p>W oknie druku ustaw format <b>A4</b>, skalę <b>100%</b>, marginesy domyślne i włącz <b>„Grafika w tle”</b> — w przeciwnym razie kolorowe wiersze mogą się nie wydrukować. Wygenerowany PDF znajdziesz w pobranych plikach (na iPhonie w aplikacji Pliki).</p>'
+                + '<p><b>iPhone:</b> w zainstalowanej aplikacji przycisk DRUKUJ nie zawsze działa. W takim przypadku otwórz aplikację w przeglądarce Safari i wydrukuj stamtąd (Udostępnij → Drukuj).</p>'
+                + '<button type="button" class="help-btn" onclick="showBrowserLink()">🌐 Pokaż link do otwarcia w przeglądarce</button>'
+                + '<div id="help-link-box" style="display:none;">'
+                + '<p style="margin:10px 0 6px;">Skopiuj link, otwórz przeglądarkę (Safari na iPhonie, Chrome na Androidzie) i wklej go w pasku adresu.</p>'
+                + '<input type="text" id="help-link-input" readonly onclick="this.select()">'
+                + '<div class="help-btn-row"><button type="button" class="help-btn" onclick="copyAppLink()">📋 Kopiuj link</button>'
+                + '<button type="button" class="help-btn" id="help-share-btn" onclick="shareAppLink()">📤 Udostępnij</button></div>'
+                + '<div id="help-link-msg"></div></div>'
+        },
+        {
+            id: 'grafik', icon: '📅', title: 'Grafik, urlop, emerytura, święta',
+            html: '<p><b>Mój Grafik.</b> W Ustawieniach zaznacz zmiany, które rotują co tydzień (pon–pt), podaj datę początkową oraz zmianę obowiązującą w tygodniu tej daty. Sobota przypada na pierwszą zaznaczoną zmianę, niedziele i święta są wolne.</p>'
+                + '<p><b>Urlop.</b> Licznik liczy dni z kart pracy z kodami URLOP i NB. W Ustawieniach podajesz roczny wymiar, ewentualną korektę oraz urlop zaległy.</p>'
+                + '<p><b>Święta.</b> W Ustawieniach użyj przycisku „Aktualizuj święta” (wymagany internet). Bez aktualizacji działają dane wbudowane.</p>'
+                + '<p><b>Emerytura.</b> Podaj datę urodzenia i wiek emerytalny, a zakładka „Emerytura” pokaże, ile czasu zostało.</p>'
+        },
+        {
+            id: 'chmura', icon: '☁️', title: 'Konto Google i synchronizacja',
+            html: '<p>Po zalogowaniu kontem Google każda zmiana zapisuje się także w chmurze. Na innym urządzeniu zaloguj się tym samym kontem — dane wczytają się po zalogowaniu.</p>'
+                + '<p>Tylko na danym urządzeniu zapisywane są: PIN, blokada PIN, motyw, kolor paska, styl zakładek, liczba wniosków oraz informacja o obejrzeniu samouczka.</p>'
+                + '<p><b>Nie widać danych na drugim urządzeniu?</b> Sprawdź, czy to na pewno to samo konto Google i czy jest połączenie z internetem, odczekaj chwilę i uruchom aplikację ponownie.</p>'
+                + '<p>Przycisk <b>🔒 Wyloguj</b> na ekranie wyboru stanowiska, gdy jesteś zalogowany kontem Google, <b>wylogowuje z konta</b> (trzeba zalogować się ponownie). Bez konta Google wraca do ekranu PIN.</p>'
+        },
+        {
+            id: 'backup', icon: '🗄️', title: 'Kopia zapasowa (backup)',
+            html: '<p><b>⚙️ Ustawienia → Backup</b> → „Eksportuj backup” zapisuje wszystkie dane do pliku JSON. Przechowuj go w bezpiecznym miejscu — zawiera dane osobowe oraz PIN.</p>'
+                + '<p>„Wczytaj backup” <b>zastępuje wszystkie obecne dane</b> danymi z pliku (przy zalogowanym koncie Google także te w chmurze).</p>'
+                + '<p>Przed zmianą telefonu wykonaj backup, a na nowym urządzeniu go wczytaj — albo po prostu zaloguj się tym samym kontem Google.</p>'
+        },
+        {
+            id: 'problem', icon: '🛠️', title: 'Coś nie działa',
+            html: '<p>Zamknij aplikację całkowicie i otwórz ją ponownie, sprawdź połączenie z internetem, a następnie wyloguj się i zaloguj ponownie. W ostateczności wykonaj kopię zapasową i zainstaluj aplikację od nowa.</p>'
+                + '<p>Zgłaszając problem, podaj numer wersji widoczny na dole ekranu Pomocy oraz model telefonu.</p>'
+        }
+    ];
+
+    function renderHelp() {
+        var html = '';
+        HELP_TOPICS.forEach(function(t) {
+            html += '<div class="help-item" id="help-' + t.id + '">'
+                  + '<div class="help-q" onclick="toggleHelp(\'' + t.id + '\')"><span>' + t.icon + ' ' + t.title + '</span><span class="help-arrow">▾</span></div>'
+                  + '<div class="help-a">' + t.html + '</div></div>';
+        });
+        document.getElementById('help-list').innerHTML = html;
+        document.getElementById('help-version').textContent = 'Wersja aplikacji: ' + APP_VERSION;
+    }
+
+    function toggleHelp(id) {
+        var el = document.getElementById('help-' + id);
+        if (el) el.classList.toggle('open');
+    }
+
+    function openHelp(topicId) {
+        renderHelp();
+        var scr = document.getElementById('help-screen');
+        scr.style.display = 'flex';
+        scr.scrollTop = 0;
+        if (topicId) {
+            var el = document.getElementById('help-' + topicId);
+            if (el) {
+                el.classList.add('open');
+                setTimeout(function() { el.scrollIntoView({ block: 'start' }); }, 60);
+            }
+        }
+    }
+
+    function closeHelp() {
+        document.getElementById('help-screen').style.display = 'none';
+    }
+
+    // Link do aplikacji (bez parametrów i fragmentu) — do otwarcia w przeglądarce
+    function helpAppLink() {
+        return location.href.split('#')[0].split('?')[0];
+    }
+
+    function showBrowserLink() {
+        var box = document.getElementById('help-link-box');
+        document.getElementById('help-link-input').value = helpAppLink();
+        document.getElementById('help-link-msg').textContent = '';
+        document.getElementById('help-share-btn').style.display = navigator.share ? 'inline-block' : 'none';
+        box.style.display = 'block';
+    }
+
+    function copyAppLink() {
+        var link = helpAppLink();
+        var inp  = document.getElementById('help-link-input');
+        var msg  = document.getElementById('help-link-msg');
+        inp.value = link;
+        function ok()   { msg.style.color = '#28a745'; msg.textContent = '✅ Link skopiowany. Wklej go w pasku adresu przeglądarki.'; }
+        function fail() { msg.style.color = '#dc3545'; msg.textContent = 'Nie udało się skopiować automatycznie — dotknij linku, zaznacz go i skopiuj ręcznie.'; inp.focus(); inp.select(); }
+        function legacy() {
+            try {
+                inp.focus(); inp.select(); inp.setSelectionRange(0, 9999);
+                if (document.execCommand('copy')) ok(); else fail();
+            } catch (e) { fail(); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(ok, legacy);
+        } else {
+            legacy();
+        }
+    }
+
+    function shareAppLink() {
+        if (!navigator.share) return;
+        navigator.share({ title: 'Karta Pracy', url: helpAppLink() }).catch(function() {});
+    }
+</script>
+<script>
+    // ── SAMOUCZEK ────────────────────────────────────────────────────────────
+    // Pokazuje się raz na urządzeniu (po aktualizacji także dotychczasowym użytkownikom),
+    // a potem jest dostępny w ⚙️ Ustawieniach. Żeby pokazać go wszystkim ponownie po
+    // kolejnej większej zmianie, wystarczy podnieść TUTORIAL_VERSION.
+    var TUTORIAL_VERSION = '1';
+    var TUTORIAL_STEPS = [
+        {
+            title: 'Logowanie i kod PIN',
+            visual: '<div class="tm tm-pin"><div class="tm-dots"><i></i><i></i><i></i><i></i></div><div class="tm-big">1 2 3 4</div><div class="tm-cap">domyślny kod PIN</div></div>',
+            text: '<p>Na ekranie startowym wpisz domyślny kod PIN: <b>1234</b>.</p>'
+                + '<p>Własny PIN ustawisz w <b>⚙️ Ustawienia → Zabezpieczenia → Zmień kod PIN</b>. Tam możesz też całkiem wyłączyć blokadę PIN-em.</p>'
+                + '<p>Jeśli logujesz się kontem Google (przycisk „Zaloguj przez Google”), Twoje dane zapisują się także w chmurze.</p>'
+        },
+        {
+            title: 'Wybór stanowiska',
+            visual: '<div class="tm tm-tiles"><div>Magazynier</div><div>Operator Produkcji</div><div>Delegacja</div><div>Automatyk</div><div>Utrzymanie Ruchu</div><div class="warn">Dostosuj</div></div>',
+            text: '<p>Po wpisaniu PIN-u wybierz swoje <b>stanowisko pracy</b> — otworzy się Twoja karta pracy.</p>'
+                + '<p>Na inne stanowisko przejdziesz przyciskiem <b>🏠</b> w lewym górnym rogu. Kafelek <b>Dostosuj</b> to karta, w której sam ustawiasz nazwy kolumn.</p>'
+        },
+        {
+            title: 'Szybki wpis godzin',
+            visual: '<div class="tm tm-quick"><div class="tm-pill"><b>Z1</b><b>Z2</b><b>Z3</b><b>L4</b><b>URLOP</b></div><div class="tm-row"><span>14</span><span class="hl">Rozpoczęcie 👆</span><span>Zakończenie</span><span>Godz.</span></div></div>',
+            text: '<p>Kliknij w pole <b>„Rozpoczęcie”</b> w wybranym dniu. Nad nim pojawią się przyciski szybkiego wpisu: <b>Z1, Z2, Z3</b> (zmiany), <b>L4</b> i <b>URLOP</b>.</p>'
+                + '<p>Jeden dotyk wpisuje godziny (domyślnie Z1 = 06:00–14:00, Z2 = 14:00–22:00, Z3 = 22:00–06:00) i sam liczy ilość godzin. Nazwy i godziny przycisków zmienisz w <b>⚙️ Ustawieniach</b>.</p>'
+                + '<p>Godziny możesz też wpisać ręcznie, w formacie <b>06:00</b>.</p>'
+        },
+        {
+            title: '11 godzin odpoczynku',
+            visual: '<div class="tm tm-rest"><div class="tm-r"><span>czw.</span><span>14:00</span><span>22:00</span></div><div class="tm-r bad"><span>pt.</span><span>06:00</span><span></span></div><div class="tm-alert">⛔ Brak 11 godzin odpoczynku między zmianami (przerwa: 8 godz.)</div></div>',
+            text: '<p>Między końcem jednej zmiany a początkiem następnej musi być co najmniej <b>11 godzin</b> przerwy.</p>'
+                + '<p>Jeśli wpiszesz krótszą (np. w czwartek Z2, a w piątek Z1), aplikacja <b>nie przyjmie wpisu</b>, cofnie go i pokaże komunikat z najwcześniejszą możliwą godziną rozpoczęcia.</p>'
+                + '<p>Zasada obowiązuje dla dni od <b>' + formatPlDateLong(REST_CHECK_START) + '</b> — dni wcześniejsze zostają bez zmian.</p>'
+        },
+        {
+            title: 'Drukowanie i PDF',
+            visual: '<div class="tm tm-menu"><div class="btn">DRUKUJ ▼</div><div class="items"><div>🖨️ DRUKUJ</div><div>📄 POBIERZ PDF</div><div>👁️ PODGLĄD DOKUMENTU</div></div></div>',
+            text: '<p>W górnym pasku kliknij <b>DRUKUJ ▼</b> i wybierz: <b>🖨️ Drukuj</b>, <b>📄 Pobierz PDF</b> albo <b>👁️ Podgląd dokumentu</b> (zobaczysz stronę tak, jak wyjdzie na papierze).</p>'
+                + '<p>PDF i wydruk dotyczą otwartej zakładki, np. Karty pracy, Wniosku urlopowego lub Oświadczenia.</p>'
+                + '<p>Samouczek obejrzysz ponownie w <b>⚙️ Ustawienia → Samouczek</b>, a szczegółowe opisy funkcji znajdziesz w <b>❓ Pomoc</b>.</p>'
+        }
+    ];
+    var tutIndex = 0;
+
+    function renderTutorialStep() {
+        var st = TUTORIAL_STEPS[tutIndex];
+        var last = tutIndex === TUTORIAL_STEPS.length - 1;
+        document.getElementById('tut-count').textContent = 'Krok ' + (tutIndex + 1) + ' z ' + TUTORIAL_STEPS.length;
+        document.getElementById('tut-visual').innerHTML = st.visual;
+        document.getElementById('tut-title').textContent = st.title;
+        document.getElementById('tut-text').innerHTML = st.text;
+        var dots = '';
+        for (var i = 0; i < TUTORIAL_STEPS.length; i++) dots += '<span class="tut-dot' + (i === tutIndex ? ' on' : '') + '"></span>';
+        document.getElementById('tut-dots').innerHTML = dots;
+        document.getElementById('tut-prev').style.visibility = tutIndex === 0 ? 'hidden' : 'visible';
+        document.getElementById('tut-next').textContent = last ? 'Zaczynamy ✓' : 'Dalej →';
+        document.getElementById('tut-skip').style.display = last ? 'none' : 'block';
+        document.getElementById('tutorial-overlay').scrollTop = 0;
+    }
+
+    function tutorialStep(delta) {
+        var next = tutIndex + delta;
+        if (next >= TUTORIAL_STEPS.length) { closeTutorial(); return; }
+        if (next < 0) return;
+        tutIndex = next;
+        renderTutorialStep();
+    }
+
+    function openTutorial() {
+        tutIndex = 0;
+        renderTutorialStep();
+        document.getElementById('tutorial-overlay').style.display = 'flex';
+    }
+
+    function closeTutorial() {
+        document.getElementById('tutorial-overlay').style.display = 'none';
+        try { localStorage.setItem('tutorial_seen', TUTORIAL_VERSION); } catch (e) {}
+    }
+
+    function maybeShowTutorial() {
+        var seen = null;
+        try { seen = localStorage.getItem('tutorial_seen'); } catch (e) {}
+        if (seen !== TUTORIAL_VERSION) openTutorial();
+    }
+
+    // Klawiatura (laptop) i przesunięcie palcem (telefon)
+    document.addEventListener('keydown', function(e) {
+        var ov = document.getElementById('tutorial-overlay');
+        if (!ov || ov.style.display === 'none') return;
+        if (e.key === 'ArrowRight') tutorialStep(1);
+        else if (e.key === 'ArrowLeft') tutorialStep(-1);
+        else if (e.key === 'Escape') closeTutorial();
+    });
+    (function() {
+        var x0 = null, y0 = null;
+        var ov = document.getElementById('tutorial-overlay');
+        ov.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else { x0 = null; }
+        }, { passive: true });
+        ov.addEventListener('touchend', function(e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) tutorialStep(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    })();
+
+    // Uruchamiane po załadowaniu strony (po zastosowaniu motywu przez window.onload)
+    window.addEventListener('load', maybeShowTutorial);
+</script>
+<script>
+    // Blokada przybliżania tylko na ekranie PIN i ekranie wyboru stanowiska.
+    // iOS Safari ignoruje user-scalable=no, więc pinch jest blokowany zdarzeniami gesture*.
+    // Podwójne dotknięcie załatwia CSS (touch-action), dzięki czemu szybkie klikanie
+    // w klawisze PIN nadal działa. W samej aplikacji (tabele, dokumenty) zoom zostaje.
+    (function() {
+        function lockedScreenVisible() {
+            return ['login-screen', 'role-selection', 'tutorial-overlay'].some(function(id) {
+                var el = document.getElementById(id);
+                return el && getComputedStyle(el).display !== 'none';
+            });
+        }
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(type) {
+            document.addEventListener(type, function(e) {
+                if (lockedScreenVisible()) e.preventDefault();
+            }, { passive: false });
+        });
+        document.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1 && lockedScreenVisible()) e.preventDefault();
+        }, { passive: false });
+    })();
 </script>
 <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
