@@ -956,7 +956,7 @@
         <div class="role-tile" onclick="selectRole('Delegacja')">Delegacja</div>
         <div class="role-tile" onclick="selectRole('Automatyk')">Automatyk</div>
         <div class="role-tile" onclick="selectRole('Inne')">Utrzymanie Ruchu</div>
-        <div class="role-tile role-tile-soon" onclick="showComingSoon('Operator piły CNC')">Operator piły CNC<span class="soon-badge">wkrótce</span></div>
+        <div class="role-tile" onclick="selectRole('PilaCNC')">Operator piły CNC</div>
         <div class="role-tile" onclick="selectRole('Pozostale')">Pozostałe stanowiska</div>
         <div class="role-tile" onclick="selectRole('Edycja')" style="background:#fff3cd;color:#856404;">Dostosuj</div>
     </div>
@@ -1566,7 +1566,67 @@
             </div>
         </div>
 
-<!-- ══════════════════════════════════════════ INNE ══ -->
+<!-- ══════════════════════════════════════════ OPERATOR PIŁY CNC ══ -->
+        <div id="karta-cnc" class="page" style="display:none;">
+            <div class="main-title">Indywidualna karta czasu pracy pracownika</div>
+            <div class="employee-info-row">
+                <input type="text" autocomplete="off" class="header-input-dotted data-field" id="cnc-id"   style="width:220px;" oninput="saveGlobal(this)">
+                <input type="text" autocomplete="off" class="header-input-dotted data-field" id="cnc-name" style="width:220px;" oninput="saveGlobal(this)">
+            </div>
+            <div class="header-labels"><span>Nr.pracownika</span><span>(Imię i nazwisko)</span></div>
+            <div class="date-container-box">
+                <div>Miesiąc: <span id="cnc-m" style="font-weight:bold;border-bottom:1px dotted #000;min-width:80px;display:inline-block;text-align:center;"></span></div>
+                <div>Rok: <span id="cnc-y" style="font-weight:bold;border-bottom:1px dotted #000;min-width:50px;display:inline-block;text-align:center;"></span></div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:5%">Dzień</th>
+                        <th rowspan="2" style="width:10%">Godz. rozpoczęcia pracy</th>
+                        <th rowspan="2" style="width:10%">Godz. zakończenia pracy</th>
+                        <th rowspan="2" style="width:14%">Ilość godz. przepracowanych</th>
+                        <th style="width:9%">Linia cięcia i otw.</th>
+                        <th style="width:8%">Linia cięcia</th>
+                        <th style="width:9%">Wspólne cięcie</th>
+                        <th style="width:8%">RSA Rasacut</th>
+                        <th style="width:10%">BEHRINGER HBM 440A</th>
+                        <th style="width:11%">BEHRINGER HBE 520</th>
+                        <th style="width:6%">INNE</th>
+                    </tr>
+                    <tr><th>10132</th><th>10131</th><th>10130</th><th>10111</th><th>10112</th><th>10113</th><th></th></tr>
+                </thead>
+                <tbody id="body-cnc"></tbody>
+                <tfoot>
+                    <tr style="text-align:left;">
+                        <td colspan="3" style="padding-left:10px;">Razem ilość godz.:</td>
+                        <td id="cnc-total" class="data-text" style="font-weight:bold;"></td>
+                        <td id="cnc-s1" class="data-text"></td>
+                        <td id="cnc-s2" class="data-text"></td>
+                        <td id="cnc-s3" class="data-text"></td>
+                        <td id="cnc-s4" class="data-text"></td>
+                        <td id="cnc-s5" class="data-text"></td>
+                        <td id="cnc-s6" class="data-text"></td>
+                        <td id="cnc-s7" class="data-text"></td>
+                    </tr>
+                    <tr style="text-align:left;">
+                        <td colspan="4" style="padding-left:10px;">Udział procentowy</td>
+                        <td id="cnc-p1" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p2" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p3" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p4" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p5" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p6" class="data-text" style="font-size:6pt;"></td>
+                        <td id="cnc-p7" class="data-text" style="font-size:6pt;"></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <div class="signature-section">
+                <div class="sig-box">Podpis pracownika</div>
+                <div class="sig-box">Podpis przełożonego</div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════ INNE ══ -->
         <div id="karta-inne" class="page" style="display:none;">
             <div class="main-title">Indywidualna karta czasu pracy pracownika</div>
             <div class="employee-info-row">
@@ -1954,6 +2014,14 @@ const ROLES = {
         percIds:['aut-p1','aut-p2','aut-p3','aut-p4','aut-p5'],
         mId:'aut-m', yId:'aut-y', idFld:'aut-id', nameFld:'aut-name'
     },
+    'PilaCNC': {
+        prefix:'data_cnc', bodyId:'body-cnc', cardId:'karta-cnc',
+        colCount:10, extraSums:[],
+        totalId:'cnc-total',
+        sumIds: ['cnc-s1','cnc-s2','cnc-s3','cnc-s4','cnc-s5','cnc-s6','cnc-s7'],
+        percIds:['cnc-p1','cnc-p2','cnc-p3','cnc-p4','cnc-p5','cnc-p6','cnc-p7'],
+        mId:'cnc-m', yId:'cnc-y', idFld:'cnc-id', nameFld:'cnc-name'
+    },
     'Pozostale': {
         prefix:'data_poz', bodyId:'body-poz', cardId:'karta-poz',
         colCount:8, extraSums:[],
@@ -2256,7 +2324,7 @@ function goToRoles() {
 
 // ── TABS ──────────────────────────────────────────────────────────────────────
 function switchTab(tab) {
-    ['karta-pracy','karta-op','karta-del','karta-aut','karta-poz','karta-inne','karta-edycja','wniosek-urlopowy','oswiadczenie','moj-grafik','emerytura','urlop-licznik']
+    ['karta-pracy','karta-op','karta-del','karta-aut','karta-poz','karta-cnc','karta-inne','karta-edycja','wniosek-urlopowy','oswiadczenie','moj-grafik','emerytura','urlop-licznik']
         .forEach(id => document.getElementById(id).style.display = 'none');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
 
@@ -3564,7 +3632,7 @@ async function downloadPagePdf() {
         var p = iso.split('-');
         return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1] + ' ' + p[0];
     }
-    var APP_VERSION = '2026-12-05';   // podnoś przy każdej aktualizacji aplikacji
+    var APP_VERSION = '2026-12-08';   // podnoś przy każdej aktualizacji aplikacji
     document.querySelectorAll('.app-version-label').forEach(function(el) { el.textContent = 'Wersja aplikacji: ' + APP_VERSION; });
 
     var HELP_TOPICS = [
